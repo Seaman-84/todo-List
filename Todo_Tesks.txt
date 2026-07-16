@@ -1,0 +1,47 @@
+📝 Add new task                DONE
+❌ Delete task                 DONE
+📋 View all tasks              DONE
+✅ Mark task complete          DONE    
+⏰ Add due date                DONE 
+⭐ Set priority  Task          DONE
+💾 Save tasks to file          DONE
+📂 Load tasks from file        DONE
+📊 Show statistics             DONE
+🔎 pending                     DONE
+🧹 Clear completed tasks       DONE
+🚪 Exit program                DONE
+
+
+
+Debugging:
+BUG01:
+    BUG01_INFO: The todo_list.txt enters 1 empty line first.
+    add_todo_activity.cpp file and function => write_activity()       - - - - - ---- - - -> FIXED
+    CAUSE: cin leaves an open input, then getline() reads it leading to empty line
+    SOLUTION: cin.ignore() before getline() line method
+DUG02:
+    BUG02_INFO: CLEAR completed Task NOT clearing. 
+    IN THE priority_task.cpp file function => completed_task_and_clear() - - - - - - - - - ->FIXED
+    CAUSE: No proper loop
+    SOLUTION: Open a file in ofstream (write mode) it clears the file
+BUG03:
+    BUG03_INFO:DELETING ONE TASK REMOVES ALL. FROM THE todo_list.txt    - - - - - - - - - > FIXED
+    IN THE write_activity() and add_todo_activity.cpp file
+    CAUSE:Append file inside same loop with Delete logic
+    SOLUTION: separete loops for deleting and for Append
+BUG04:
+    BUG04_INFO:PENDING FILE NOT UPDATAETD.                         - -- -- - - - - - - - -> FIXED
+    In pending_task() function in add_todo_activity.cpp FILE
+    CAUSE: pending file not UPDATATED in activity handling
+    SOLUTION: Update the activity during the hanling of each activity
+BUG05:
+    BUG01_INFO:Deleting a task deletes all task.                   - - - - - - - - - - - - - - FIXED
+    In priority_task.cpp and function => add_priority() function, UNDER [else if(ch == 3){ }] block
+    CAUSE:Append file inside same loop with Delete logic
+    SOLUTION: separete loops for deleting and for Append
+BUG06:
+    BUG06_INFO: Adding a task to pending NOT Updating and Not Deleting after complition of a task.
+                from pending not responding.
+        In main.cpp file first_activity() to tenth_activity() - - - - - - - - - - - - - - - - FIXED
+    CAUSE:Append file inside same loop with Delete logic
+    SOLUTION: separete loops for deleting and for Append
